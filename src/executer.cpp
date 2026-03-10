@@ -7,9 +7,41 @@
 
 void Executer::execute(const std::vector<std::string> &tokens)
 {
-    if (Builtins::handle(tokens))
+if (tokens.empty())
         return;
 
+
+    if (Builtins::handle(tokens))
+        return;
+    std::vector<std::string> cmdTokens = tokens;
+
+    bool background = false;
+
+    if (!cmdTokens.empty() && cmdTokens.back() == "&")
+    {
+        background = true;
+        cmdTokens.pop_back();
+    }
+    std::string outFile;
+
+    for (size_t i = 0; i < cmdTokens.size(); i++)
+    {
+        if (cmdTokens[i] == ">")
+        {            if (i + 1 < cmdTokens.size())
+            {
+                outFile = cmdTokens[i + 1];
+                cmdTokens.erase(cmdTokens.begin() + i,
+                                cmdTokens.begin() + i + 2);            }
+            else
+            {
+                std::cerr << "syntax error: expected filename after >" << std::endl;
+                return;
+            }
+
+            break;
+        }
+    }
+///////////////////////////////
     std::vector<const char *> argv;
 
     for (const std::string &token : tokens)

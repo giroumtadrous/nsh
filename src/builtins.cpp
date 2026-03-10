@@ -3,6 +3,14 @@
 #include "stdlib.h"
 #include <iostream>
 
+std::vector<std::string> Builtins::history;
+
+void Builtins::addHistory(const std::string &cmd)
+{
+    history.push_back(cmd);
+}
+
+
 bool Builtins::handle(const std::vector<std::string> &tokens)
 {
     if (tokens[0] == "exit")
@@ -33,6 +41,10 @@ bool Builtins::handle(const std::vector<std::string> &tokens)
 
         return true;
     }
-
+else if (tokens[0] == "history") {
+    for (size_t i = 0; i < history.size(); ++i)
+        {std::cout << i + 1 << " " << history[i] << std::endl;
+    return true;}
+}
     return false;
 }

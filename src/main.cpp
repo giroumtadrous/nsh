@@ -1,3 +1,4 @@
+#include "builtins.hpp"
 #include "parser.hpp"
 #include "executer.hpp"
 #include <iostream>
@@ -12,7 +13,7 @@ int main()
 
         if (input.empty())
             continue;
-
+        Builtins::addHistory(input);
         std::vector<std::string> tokens = Parser::parseInput(input);
         Executer::execute(tokens);
     }
